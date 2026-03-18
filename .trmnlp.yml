@@ -1,0 +1,22 @@
+watch:
+  - .trmnlp.yml
+  - src
+
+# Simulate the RSS feed variables for local preview.
+# Run: npx trmnlp (or: gem install trmnlp && trmnlp)
+# See: https://github.com/usetrmnl/trmnlp
+variables:
+  title: "Album Of The Week: Adrianne Lenker Bright Future"
+  link: "https://stereogum.com/2284547/adrianne-lenker-bright-future-review/"
+  pubDate: "Fri, 08 Mar 2024 15:00:00 +0000"
+  dc_creator: "Tom Breihan"
+  media_content_url: "https://stereogum.com/wp-content/uploads/2024/03/adrianne-lenker-bright-future.jpg"
+  enclosure_url: ""
+  description: "The Big Thief songwriter delivers her most intimate solo album yet."
+  trmnl:
+    plugin_settings:
+      instance_name: "Stereogum AOTW"
+    user:
+      time_zone: "Eastern Time (US & Canada)"
+      time_zone_iana: "America/New_York"
+      utc_offset: -18000

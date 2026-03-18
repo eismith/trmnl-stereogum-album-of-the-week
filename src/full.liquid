@@ -1,0 +1,83 @@
+{% assign item = rss.channel.item[0] %}
+{% assign clean_desc = item.description | split: 'Album Of The Week: ' | last %}
+{% assign desc_parts = clean_desc | split: '&lt;em&gt;' %}
+{% assign artist = desc_parts[0] | strip %}
+{% assign album = desc_parts[1] | split: '&lt;/em&gt;' | first | strip %}
+
+{% assign prev1 = rss.channel.item[2] %}
+{% assign prev1_desc = prev1.description | split: 'Album Of The Week: ' | last %}
+{% assign prev1_parts = prev1_desc | split: '&lt;em&gt;' %}
+{% assign prev1_artist = prev1_parts[0] | strip %}
+{% assign prev1_album = prev1_parts[1] | split: '&lt;/em&gt;' | first | strip %}
+
+{% assign prev2 = rss.channel.item[3] %}
+{% assign prev2_desc = prev2.description | split: 'Album Of The Week: ' | last %}
+{% assign prev2_parts = prev2_desc | split: '&lt;em&gt;' %}
+{% assign prev2_artist = prev2_parts[0] | strip %}
+{% assign prev2_album = prev2_parts[1] | split: '&lt;/em&gt;' | first | strip %}
+
+{% assign prev3 = rss.channel.item[4] %}
+{% assign prev3_desc = prev3.description | split: 'Album Of The Week: ' | last %}
+{% assign prev3_parts = prev3_desc | split: '&lt;em&gt;' %}
+{% assign prev3_artist = prev3_parts[0] | strip %}
+{% assign prev3_album = prev3_parts[1] | split: '&lt;/em&gt;' | first | strip %}
+
+<div class="layout">
+  <div class="columns">
+
+    <div class="column">
+      {% if item.content.url != blank %}
+        <img class="image" src="{{ item.content.url }}" alt="Album cover">
+      {% else %}
+        <div class="content content--center">
+          <span class="label">No image</span>
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="column">
+      <span class="label label--underline">Album of the Week</span>
+
+      {% if artist != blank and album != blank %}
+        <span class="title"><strong>{{ artist }}</strong></span>
+        <span class="title title--italic">{{ album }}</span>
+      {% else %}
+        <span class="title">{{ item.title | remove: "Album Of The Week: " | strip }}</span>
+      {% endif %}
+
+      {% if item.creator != blank %}
+        <span class="description">Review by {{ item.creator }}</span>
+      {% endif %}
+
+      {% if item.pubDate != blank %}
+        <span class="description">{{ item.pubDate | date: "%B %-d, %Y" }}</span>
+      {% endif %}
+
+      <span class="label label--underline" style="margin-top:32px;">Previously</span>
+
+      {% if prev1_artist != blank and prev1_album != blank %}
+        <span class="description"><strong>{{ prev1_artist }}</strong> {{ prev1_album }}</span>
+      {% elsif prev1.title != blank %}
+        <span class="description">{{ prev1.title | remove: "Album Of The Week: " | strip }}</span>
+      {% endif %}
+
+      {% if prev2_artist != blank and prev2_album != blank %}
+        <span class="description"><strong>{{ prev2_artist }}</strong> {{ prev2_album }}</span>
+      {% elsif prev2.title != blank %}
+        <span class="description">{{ prev2.title | remove: "Album Of The Week: " | strip }}</span>
+      {% endif %}
+
+      {% if prev3_artist != blank and prev3_album != blank %}
+        <span class="description"><strong>{{ prev3_artist }}</strong> {{ prev3_album }}</span>
+      {% elsif prev3.title != blank %}
+        <span class="description">{{ prev3.title | remove: "Album Of The Week: " | strip }}</span>
+      {% endif %}
+    </div>
+
+  </div>
+</div>
+
+<div class="title_bar">
+  <span class="title">Stereogum</span>
+  <span class="instance">Album of the Week</span>
+</div>

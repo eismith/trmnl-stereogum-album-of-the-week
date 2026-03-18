@@ -1,0 +1,37 @@
+{% assign item = rss.channel.item[0] %}
+{% assign clean_desc = item.description | split: 'Album Of The Week: ' | last %}
+{% assign desc_parts = clean_desc | split: '&lt;em&gt;' %}
+{% assign artist = desc_parts[0] | strip %}
+{% assign album = desc_parts[1] | split: '&lt;/em&gt;' | first | strip %}
+
+<div class="layout">
+  <div style="display:flex; flex-direction:row; align-items:center; gap:16px;">
+
+    {% if item.content.url != blank %}
+      <div style="flex-shrink:0; width:180px; height:180px; overflow:hidden;">
+        <img src="{{ item.content.url }}" alt="Album cover" style="width:180px; height:180px; object-fit:cover;">
+      </div>
+    {% endif %}
+
+    <div style="flex:1; min-width:0;">
+      <span class="label" style="display:block;">Album of the Week</span>
+
+      {% if artist != blank and album != blank %}
+        <span class="title" style="display:block;">{{ artist }}</span>
+        <span class="title title--italic" style="display:block;">{{ album }}</span>
+      {% else %}
+        <span class="title" style="display:block;">{{ item.title | remove: "Album Of The Week: " | strip }}</span>
+      {% endif %}
+
+      {% if item.creator != blank %}
+        <span class="description" style="display:block;">{{ item.creator }}</span>
+      {% endif %}
+    </div>
+
+  </div>
+</div>
+
+<div class="title_bar">
+  <span class="title">Stereogum</span>
+  <span class="instance">Album of the Week</span>
+</div>

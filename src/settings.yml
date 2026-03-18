@@ -1,0 +1,27 @@
+strategy: polling
+name: Stereogum Album of the Week
+description: Displays the latest Album of the Week review from Stereogum, including album art, artist/album, reviewer, and publication date.
+author: Erik Smith
+author_email: eismith@gmail.com
+homepage: https://github.com/eismith/trmnl-stereogum-album-of-the-week
+refresh_interval: 1440  # 24 hours in minutes (column updates weekly, daily polling catches it quickly)
+
+polling_url: https://stereogum.com/category/reviews/album-of-the-week/feed/
+polling_verb: get
+
+custom_fields:
+  - keyname: author_bio
+    name: About This Plugin
+    field_type: author_bio
+    description: Displays the latest Album of the Week from Stereogum — weekly music criticism at its best.
+    github_url: https://github.com/eismith/trmnl-stereogum-album-of-the-week
+    learn_more_url: https://stereogum.com/category/reviews/album-of-the-week
+    email_address: eismith@gmail.com
+
+layouts:
+  - name: full
+    label: Full Screen
+    filename: full.liquid
+  - name: half_horizontal
+    label: Half Horizontal
+    filename: half_horizontal.liquid
